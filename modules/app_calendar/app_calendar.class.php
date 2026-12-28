@@ -27,6 +27,75 @@ function app_calendar() {
   $this->checkInstalled();
 }
 /**
+* Load the module dictionary on demand for API/cron contexts.
+*
+* @access private
+*/
+private function loadLanguage() {
+  static $loaded = false;
+  if ($loaded) {
+   return;
+  }
+  $loaded = true;
+  if (!defined('ROOT')) {
+   return;
+  }
+  $lang = defined('SETTINGS_SITE_LANGUAGE') ? strtolower((string)SETTINGS_SITE_LANGUAGE) : '';
+  if ($lang == 'ua') {
+   $lang = 'uk';
+  }
+  $prefix = ROOT . 'languages/' . $this->name . '_';
+  if ($lang != '' && file_exists($prefix . $lang . '.php')) {
+   include_once($prefix . $lang . '.php');
+  }
+  if (file_exists($prefix . 'default.php')) {
+   include_once($prefix . 'default.php');
+  }
+}
+/**
+* Localized module text with English fallback.
+*
+* @access public
+*/
+function t($key, $default = '') {
+  $this->loadLanguage();
+  $name = 'LANG_' . $key;
+  return defined($name) ? constant($name) : $default;
+}
+/**
+* Localized day word form for a number.
+*
+* @access public
+*/
+function dayWord($days) {
+  return GetNumberWord($days, array(
+   $this->t('APP_CALENDAR_DAY_ONE', 'day'),
+   $this->t('APP_CALENDAR_DAY_FEW', 'days'),
+   $this->t('APP_CALENDAR_DAY_MANY', 'days')
+  ));
+}
+/**
+* Localized month names from January to December.
+*
+* @access public
+*/
+function monthNames() {
+  return array(
+   $this->t('APP_CALENDAR_MONTH_JANUARY', 'January'),
+   $this->t('APP_CALENDAR_MONTH_FEBRUARY', 'February'),
+   $this->t('APP_CALENDAR_MONTH_MARCH', 'March'),
+   $this->t('APP_CALENDAR_MONTH_APRIL', 'April'),
+   $this->t('APP_CALENDAR_MONTH_MAY', 'May'),
+   $this->t('APP_CALENDAR_MONTH_JUNE', 'June'),
+   $this->t('APP_CALENDAR_MONTH_JULY', 'July'),
+   $this->t('APP_CALENDAR_MONTH_AUGUST', 'August'),
+   $this->t('APP_CALENDAR_MONTH_SEPTEMBER', 'September'),
+   $this->t('APP_CALENDAR_MONTH_OCTOBER', 'October'),
+   $this->t('APP_CALENDAR_MONTH_NOVEMBER', 'November'),
+   $this->t('APP_CALENDAR_MONTH_DECEMBER', 'December')
+  );
+}
+/**
 * saveParams
 *
 * Saving module parameters
@@ -137,19 +206,19 @@ function run() {
   $settings=array(
    array(
     'NAME'=>'APP_CALENDAR_SOONLIMIT', 
-    'TITLE'=>'Days to show in "soon" section', 
+    'TITLE'=>$this->t('APP_CALENDAR_SETTING_SOONLIMIT', 'Days to show in "soon" section'),
     'TYPE'=>'text',
     'DEFAULT'=>'14'
     ),
    array(
     'NAME'=>'APP_CALENDAR_SHOWDONE', 
-    'TITLE'=>'Show recently done items',
+    'TITLE'=>$this->t('APP_CALENDAR_SETTING_SHOWDONE', 'Show recently done items'),
     'TYPE'=>'yesno',
     'DEFAULT'=>'1'
     ),
    array(
     'NAME'=>'APP_CALENDAR_SHOWCALENDAR', 
-    'TITLE'=>'Показывать календарь в Делах и Событиях',
+    'TITLE'=>$this->t('APP_CALENDAR_SETTING_SHOWCALENDAR', 'Show calendar in Tasks and Events'),
     'TYPE'=>'yesno',
     'DEFAULT'=>'1'
     )
@@ -337,16 +406,17 @@ function usual(&$out) {
   
 
   $calendar_categories=SQLSelect("SELECT ID,TITLE,ICON FROM calendar_categories ORDER BY PRIORITY DESC");
-  $calendar_categories[]=array('ID'=>0,'TITLE'=>'Без категории');
+  $calendar_categories[]=array('ID'=>0,'TITLE'=>$this->t('APP_CALENDAR_NO_CATEGORY', 'No category'),'ICON'=>'');
   foreach($calendar_categories as $k1=>$v1) {
 
   $events_past=SQLSelect("SELECT *, (TO_DAYS(DUE)-TO_DAYS(NOW())) as AGE FROM calendar_events WHERE TO_DAYS(DUE)<TO_DAYS(NOW()) AND IS_NODATE=0 AND IS_TASK=1 AND IS_DONE=0 and CALENDAR_CATEGORY_ID=" . $v1['ID'] . " ORDER BY IS_TASK DESC, AGE");
   if ($events_past) {
    foreach($events_past as $k=>$v) {
-    $days=abs($v['AGE']);
-    $days=GetNumberWord($days,array('день','дня','дней'));
-    $v['AGE']=abs($v['AGE']);
+    $age=abs($v['AGE']);
+    $days=$this->dayWord($age);
+    $v['AGE']=$age;
     $v['DAYS']=$days;
+    $v['PAST_TEXT']=sprintf($this->t('APP_CALENDAR_PASSED_DAYS', '%d %s ago'), $age, $days);
     $calendar_categories[$k1]['EVENTS_PAST'][]=$v;
    }
    $out['EVENTS_PAST']=$events_past;
@@ -388,11 +458,11 @@ function usual(&$out) {
      if ($ev['AGE']) {
       $days=abs($ev['AGE']);
       if ($days==1) {
-       $ev['DAYS']='завтра';
+       $ev['DAYS']=$this->t('APP_CALENDAR_TOMORROW', 'tomorrow');
       } else if ($days==2) {
-       $ev['DAYS']='послезавтра';
+       $ev['DAYS']=$this->t('APP_CALENDAR_DAY_AFTER_TOMORROW', 'day after tomorrow');
       } else {
-       $ev['DAYS']='через ' . $days . ' ' . GetNumberWord($days,array('день','дня','дней'));
+       $ev['DAYS']=sprintf($this->t('APP_CALENDAR_IN_DAYS', 'in %d %s'), $days, $this->dayWord($days));
       }   
      } 
      $calendar_categories[$k1]['EVENTS_SOON'][]=$ev;
@@ -578,7 +648,7 @@ function usual(&$out) {
    }
   }
 
-  $rec['LOG']=date('Y-m-d H:i:s').' Task marked DONE'."\n".$rec['LOG'];
+  $rec['LOG']=date('Y-m-d H:i:s').' '.$this->t('APP_CALENDAR_LOG_TASK_DONE', 'Task marked DONE')."\n".$rec['LOG'];
 
   SQLUpdate('calendar_events', $rec);
 
@@ -720,7 +790,7 @@ foreach( $calendar as $day ){
      if (isset($holidays[(int)$h]))
       $hd_name=$holidays[(int)$h];
      else
-      $hd_name='Выходной день';
+      $hd_name=$this->t('APP_CALENDAR_DAY_OFF', 'Day off');
 //     $arHolidays[] = array('DAY'=>substr($d, 3, 2),'MONTH'=>substr($d, 0, 2),'HD_NAME'=>$hd_name);
      $Record = Array();
      $Record['DUE'] = $year . '-' . substr($d, 0, 2) . '-' . substr($d, 3, 2) ;
@@ -734,7 +804,7 @@ foreach( $calendar as $day ){
      $Record = Array();
      $Record['DUE'] = $year . substr($d, 0, 2) . substr($d, 3, 2) ;
      $Record['CALENDAR_CATEGORY_ID'] = $workdays_ID;
-     $Record['TITLE'] = 'Перенесенный рабочий день';
+     $Record['TITLE'] = $this->t('APP_CALENDAR_TRANSFERRED_WORKDAY', 'Transferred working day');
      $Record['ID']=SQLInsert('calendar_events', $Record);
 
     }

@@ -26,9 +26,9 @@ input[type=checkbox] {height: 15px;width: 15px;vertical-align: bottom;margin-top
 [#endif ONLY_CALENDAR#]
 
 [#if YEAR_CALENDAR==0#]
- <div><a href="?calendar=1&year_calendar=1" class="btn btn-default btn-sm" style="margin-top: 10px;"><span class="glyphicon glyphicon-calendar"></span> Календарь на год</a></div>
+ <div><a href="?calendar=1&year_calendar=1" class="btn btn-default btn-sm" style="margin-top: 10px;"><span class="glyphicon glyphicon-calendar"></span> <#LANG_APP_CALENDAR_TAB_YEAR_CALENDAR#></a></div>
 [#else#]
- <a onclick="javascript:history.back(); return false;" class="btn btn-default" style="font-weight: 600;width: 110px; display:block; margin-top: 10px;"><span class="	glyphicon glyphicon-hand-left"></span> Назад</a>
+ <a onclick="javascript:history.back(); return false;" class="btn btn-default" style="font-weight: 600;width: 110px; display:block; margin-top: 10px;"><span class="	glyphicon glyphicon-hand-left"></span> <#LANG_BACK#></a>
 [#endif YEAR_CALENDAR#]
 
 
@@ -47,7 +47,7 @@ input[type=checkbox] {height: 15px;width: 15px;vertical-align: bottom;margin-top
  [#if EVENTS_TODAY#]
  [#begin EVENTS_TODAY#]
  <tr>
-  <td valign="top">[#if IS_TASK="1"#]<img style="height: 25px;" src="../cms/calendar/task.svg" title="Задача" alt="Задача">[#else#]<img style="height: 25px;" src="../cms/calendar/notification.svg" title="Событие" alt="Событие">[#endif#]</td>
+  <td valign="top">[#if IS_TASK="1"#]<img style="height: 25px;" src="../cms/calendar/task.svg" title="<#LANG_TASK#>" alt="<#LANG_TASK#>">[#else#]<img style="height: 25px;" src="../cms/calendar/notification.svg" title="<#LANG_EVENT#>" alt="<#LANG_EVENT#>">[#endif#]</td>
   <td>[#if ICON!=""#]<img style="width: 25px;" src="<#ROOTHTML#>cms/calendar/[#ICON#]">[#endif ICON#]</td>
   <td id="yestask" width="100%"><span id="task_title[#ID#]">[#TITLE#]</span> <div class="menu"><a href="?view_mode=edit&id=[#ID#]"><img style="height: 15px;" src="../cms/calendar/settings.svg" /></a>[#if IS_TASK="1"#] | <input type="checkbox" name="task[#ID#]" class="tasks" value="[#ID#]" data-role="none">[#endif#]</div> [#if NOTES=""#][#else#]<span style="color: grey; font-style: italic;"> — [#NOTES#]</span>[#endif#]</td>
   <!--td><a style="font-size: 13px;" href="?view_mode=edit&id=[#ID#]"><#LANG_EDIT#></a></td-->
@@ -69,8 +69,8 @@ input[type=checkbox] {height: 15px;width: 15px;vertical-align: bottom;margin-top
 <table class="paddingleft" border="0" style="margin-bottom: 15px;">
  [#begin EVENTS_PAST#]
  <tr>
-  <td valign="top">[#if IS_TASK="1"#]<img style="height: 25px;" src="../cms/calendar/task.svg" title="Задача" alt="Задача">[#else#]<img style="height: 25px;" src="../cms/calendar/notification.svg" title="Событие" alt="Событие">[#endif#]</td>
-  <td id="yestask" width="100%"><span id="task_title[#ID#]">[#TITLE#] (прошло [#AGE#] [#DAYS#])</span> <div class="menu"><a href="?view_mode=edit&id=[#ID#]"><img style="height: 15px;" src="../cms/calendar/settings.svg" /></a>[#if IS_TASK="1"#] | <input type="checkbox" name="task[#ID#]" class="tasks" value="[#ID#]" data-role="none">[#endif#]</div> [#if NOTES=""#][#else#]<span style="color: grey; font-style: italic;"> — [#NOTES#]</span>[#endif#]</td>
+  <td valign="top">[#if IS_TASK="1"#]<img style="height: 25px;" src="../cms/calendar/task.svg" title="<#LANG_TASK#>" alt="<#LANG_TASK#>">[#else#]<img style="height: 25px;" src="../cms/calendar/notification.svg" title="<#LANG_EVENT#>" alt="<#LANG_EVENT#>">[#endif#]</td>
+  <td id="yestask" width="100%"><span id="task_title[#ID#]">[#TITLE#] ([#PAST_TEXT#])</span> <div class="menu"><a href="?view_mode=edit&id=[#ID#]"><img style="height: 15px;" src="../cms/calendar/settings.svg" /></a>[#if IS_TASK="1"#] | <input type="checkbox" name="task[#ID#]" class="tasks" value="[#ID#]" data-role="none">[#endif#]</div> [#if NOTES=""#][#else#]<span style="color: grey; font-style: italic;"> — [#NOTES#]</span>[#endif#]</td>
   <!--td><a style="font-size: 13px;" href="?view_mode=edit&id=[#ID#]"><#LANG_EDIT#></a></td-->
  </tr>
  [#end EVENTS_PAST#]
@@ -84,7 +84,7 @@ input[type=checkbox] {height: 15px;width: 15px;vertical-align: bottom;margin-top
 <table class="paddingleft" border="0" style="margin-bottom: 15px;">
  [#begin EVENTS_SOON#]
  <tr>
-  <td valign="top">[#if IS_TASK="1"#]<img style="height: 25px;" src="../cms/calendar/task.svg" title="Задача" alt="Задача">[#else#]<img style="height: 25px;" src="../cms/calendar/notification.svg" title="Событие" alt="Событие">[#endif#]</td>
+  <td valign="top">[#if IS_TASK="1"#]<img style="height: 25px;" src="../cms/calendar/task.svg" title="<#LANG_TASK#>" alt="<#LANG_TASK#>">[#else#]<img style="height: 25px;" src="../cms/calendar/notification.svg" title="<#LANG_EVENT#>" alt="<#LANG_EVENT#>">[#endif#]</td>
   <td id="yestask" width="100%"><span id="task_title[#ID#]">[#TITLE#] ([#DAYS#])</span> <div class="menu"><a href="?view_mode=edit&id=[#ID#]"><img style="height: 15px;" src="../cms/calendar/settings.svg" /></a>[#if IS_TASK="1"#] | <input type="checkbox" name="task[#ID#]" class="tasks" value="[#ID#]" data-role="none">[#endif#]</div> [#if NOTES=""#][#else#]<span style="color: grey; font-style: italic;"> — [#NOTES#]</span>[#endif#]</td>
   <!--td><a style="font-size: 13px;" href="?view_mode=edit&id=[#ID#]"><#LANG_EDIT#></a></td--> 
  </tr>
@@ -101,7 +101,7 @@ input[type=checkbox] {height: 15px;width: 15px;vertical-align: bottom;margin-top
 <table class="paddingleft" border="0">
  [#begin RECENTLY_DONE#]
  <tr>
-  <td valign="top">[#if IS_TASK="1"#]<img style="height: 25px;" src="../cms/calendar/task.svg" title="Задача" alt="Задача">[#else#]<img style="height: 25px;" src="../cms/calendar/notification.svg" title="Событие" alt="Событие">[#endif#]</td>
+  <td valign="top">[#if IS_TASK="1"#]<img style="height: 25px;" src="../cms/calendar/task.svg" title="<#LANG_TASK#>" alt="<#LANG_TASK#>">[#else#]<img style="height: 25px;" src="../cms/calendar/notification.svg" title="<#LANG_EVENT#>" alt="<#LANG_EVENT#>">[#endif#]</td>
   <td id="yestask" width="100%"><span style="text-decoration:line-through" id="task_title[#ID#]">[#TITLE#]</span> <div class="menu"><a href="?view_mode=edit&id=[#ID#]"><img style="height: 15px;" src="../cms/calendar/settings.svg" /></a></div> [#if NOTES=""#][#else#]<span style="color: grey; font-style: italic;"> — <span style="text-decoration:line-through;">[#NOTES#]</span></span>[#endif#]</td>
   <!--td><a style="font-size: 13px;" href="?view_mode=edit&id=[#ID#]"><#LANG_EDIT#></a></td-->
  </tr>

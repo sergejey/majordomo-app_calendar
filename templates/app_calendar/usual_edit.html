@@ -1,4 +1,4 @@
-<a style="margin: 15px 0px 5px 15px;" class="btn btn-default" href="?">Назад</a>
+<a style="margin: 15px 0px 5px 15px;" class="btn btn-default" href="?"><#LANG_BACK#></a>
 <div style="margin:30px;">
 <form action="?" method="post">
 <table width="100%" border="0">
@@ -10,10 +10,10 @@
  </tr>
 
 <tr>
- <td valign="top">Категория:</td>
+ <td valign="top"><#LANG_CATEGORY#>:</td>
  <td valign="top">
  <select style="margin-top: 4px;width: auto;" class="form-control" name="calendar_category_id">
-  <option value="0">Без категории
+  <option value="0"><#LANG_APP_CALENDAR_NO_CATEGORY#>
   [#begin CALENDAR_CATEGORIES#]
   <option value="[#ID#]" [#if ID="<#CALENDAR_CATEGORY_ID#>"#] selected[#endif#]>[#TITLE#]
   [#end CALENDAR_CATEGORIES#]
