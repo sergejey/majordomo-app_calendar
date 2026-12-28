@@ -3,23 +3,23 @@
     <div class="panel-group" id="accordion">
         <div class="panel panel-success">
             <div class="panel-heading">
-                <h4 class="panel-title"><a data-toggle="collapse" data-parent="#accordion" href="#events_help1">Добавление календаря в меню</a></h4>
+                <h4 class="panel-title"><a data-toggle="collapse" data-parent="#accordion" href="#events_help1"><#LANG_APP_CALENDAR_HELP_MENU_TITLE#></a></h4>
             </div>
             <div class="panel-body collapse" id="events_help1">
-			<b>Добавление календаря на текущий месяц в меню</b><br>
+			<b><#LANG_APP_CALENDAR_HELP_MENU_CURRENT_MONTH#></b><br>
 			<code>&#091#module name="app_calendar" calendar="1" currentmonth="1" #&#093</code>
 			<br><br>
-			<b>Добавление календаря с месяца mon1 по месяц mon2</b><br>
+			<b><#LANG_APP_CALENDAR_HELP_MENU_MONTH_RANGE#></b><br>
             <code>&#091#module name="app_calendar" calendar="1" mon1="2" mon2="3" #&#093</code>
             </div>
         </div>
 
         <div class="panel panel-success">
             <div class="panel-heading">
-                <h4 class="panel-title"><a data-toggle="collapse" data-parent="#accordion" href="#events_help2">Автозаполнения категории праздниками/перенесенными днями России</a></h4>
+                <h4 class="panel-title"><a data-toggle="collapse" data-parent="#accordion" href="#events_help2"><#LANG_APP_CALENDAR_HELP_HOLIDAYS_TITLE#></a></h4>
             </div>
             <div class="panel-body collapse" id="events_help2">
-                <b>Добавить в какой-нибудь сценарий либо вызывать его вручную </b>
+                <b><#LANG_APP_CALENDAR_HELP_HOLIDAYS_TEXT#> </b>
 				<br><br>
 				<code>
 				include_once('./modules/app_calendar/app_calendar.class.php');<br>
@@ -31,14 +31,14 @@
 
         <div class="panel panel-success">
             <div class="panel-heading">
-                <h4 class="panel-title"><a data-toggle="collapse" data-parent="#accordion" href="#events_help3">Говорящий календарь</a></h4>
+                <h4 class="panel-title"><a data-toggle="collapse" data-parent="#accordion" href="#events_help3"><#LANG_APP_CALENDAR_HELP_TALKING_TITLE#></a></h4>
             </div>
             <div class="panel-body collapse" id="events_help3">
 
-                <b>Код ниже добавьте в сценарий</b><br><br> 
+                <b><#LANG_APP_CALENDAR_HELP_TALKING_TEXT#></b><br><br>
                 <code>if (file_exists('./modules/app_calendar/app_calendar.class.php'))
                 <br> {
-                <br> &nbsp; &nbsp; Define('TEMP_APP_CALENDAR_SOONLIMIT', '5'); //лимит дней которые проговаривает
+                <br> &nbsp; &nbsp; Define('TEMP_APP_CALENDAR_SOONLIMIT', '5'); //<#LANG_APP_CALENDAR_HELP_SOONLIMIT_COMMENT#>
                 <br> &nbsp; &nbsp; include_once('./modules/app_calendar/app_calendar.class.php');
                 <br> &nbsp; &nbsp; $calendar = new app_calendar();
                 <br> &nbsp; &nbsp; $calendar -&gt; usual($out);
@@ -61,8 +61,8 @@
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; $cals.= $j.'. '.$ev['TITLE'].'. ';
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; }
-                <br> &nbsp; &nbsp; &nbsp; &nbsp; if ($i != 0) $say_phrase.= "У вас на сегодня запланированы задачи, ".$tasks;
-                <br> &nbsp; &nbsp; &nbsp; &nbsp; if ($j != 0) $say_phrase.= "Сегодняшние события, ".$cals;
+                <br> &nbsp; &nbsp; &nbsp; &nbsp; if ($i != 0) $say_phrase.= "<#LANG_APP_CALENDAR_SAY_TASKS#> ".$tasks;
+                <br> &nbsp; &nbsp; &nbsp; &nbsp; if ($j != 0) $say_phrase.= "<#LANG_APP_CALENDAR_SAY_EVENTS#> ".$cals;
                 <br> &nbsp; &nbsp; }
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; $events = $out['CALENDAR_CATEGORIES'];
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; $i = 0;
@@ -74,7 +74,7 @@
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; $events_past = $category['EVENTS_PAST'];
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if ($events_past)
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {
-                <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; $tasks.= 'из категории: '.$category['TITLE'].'. '; //Если нужно перед пропущенными задачами указывать категорию&nbsp; &nbsp;
+                <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; $tasks.= '<#LANG_APP_CALENDAR_SAY_FROM_CATEGORY#> '.$category['TITLE'].'. '; //<#LANG_APP_CALENDAR_HELP_CATEGORY_COMMENT#>&nbsp; &nbsp;
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; foreach($events_past as $ev)
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; $i++;
@@ -82,7 +82,7 @@
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }
-                <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if ($i != 0) $say_phrase.= " Напоминаю пропущенные задачи, ".$tasks;
+                <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; if ($i != 0) $say_phrase.= " <#LANG_APP_CALENDAR_SAY_REMIND_PAST#> ".$tasks;
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; }
                 <br> &nbsp; &nbsp; $events = $out['CALENDAR_CATEGORIES'];
                 <br> &nbsp; &nbsp; $tasks = '';
@@ -102,7 +102,7 @@
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }
                 <br> &nbsp; &nbsp; &nbsp; &nbsp; }
-                <br> &nbsp; &nbsp; &nbsp;if ($i != 0) $say_phrase.= "Напоминаю что".$tasks;
+                <br> &nbsp; &nbsp; &nbsp;if ($i != 0) $say_phrase.= "<#LANG_APP_CALENDAR_SAY_REMIND_SOON#>".$tasks;
                 <br> &nbsp; &nbsp; }
                 <br> &nbsp; &nbsp; if ($say_phrase)
                 <br> &nbsp; &nbsp; {

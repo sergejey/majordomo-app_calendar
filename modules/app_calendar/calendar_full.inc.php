@@ -26,7 +26,7 @@ $arWorkdays=SQLSelect("select calendar_events.ID,day(DUE) as DAY,month(DUE) as M
 
 
 
-$month_name=array('Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь');
+$month_name=$this->monthNames();
 $calendar_index=0;
  
 for ($month=$m1;$month<=$m2;$month++) {

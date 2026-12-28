@@ -115,7 +115,7 @@ function SaveColor(selectObject,category_id)
 </style>
 
 <br>
-<a href="?view_mode=edit_calendar_categories&data_source=<#DATA_SOURCE#>" class="btn btn-default"><i class="glyphicon glyphicon-plus"></i> Добавить категорию</a>
+<a href="?view_mode=edit_calendar_categories&data_source=<#DATA_SOURCE#>" class="btn btn-default"><i class="glyphicon glyphicon-plus"></i> <#LANG_APP_CALENDAR_ADD_CATEGORY#></a>
 
 <br><br>
 
@@ -132,7 +132,7 @@ $('#tooltip').ready(function(){
 $('[data-toggle="tooltip"]').tooltip();
 });
 </script>
-<th class="text-center" style="width: 100px;">Иконка</th><th style="width: 100px;" class="text-center"><span id="tooltip" data-toggle="tooltip" title="Цвет рамки в Календаре на год">Цвет рамки</span></th><th>Категория</th><th style="width: 8%;" class="text-center"><span id="tooltip" data-toggle="tooltip" title="Отмеченной галочкой категории в которых хранятся праздники, являющиеся выходными">Праздники</span></th><th style="width: 8%;" class="text-center"><span id="tooltip" data-toggle="tooltip" title="Отмечайте категории галочкой в которых хранятся выходные, на которые перенесены рабочие дни">Рабочие</span></th><th class="text-center">Опции</th>
+<th class="text-center" style="width: 100px;"><#LANG_ICON#></th><th style="width: 100px;" class="text-center"><span id="tooltip" data-toggle="tooltip" title="<#LANG_APP_CALENDAR_BORDER_COLOR_HINT#>"><#LANG_APP_CALENDAR_BORDER_COLOR#></span></th><th><#LANG_CATEGORY#></th><th style="width: 8%;" class="text-center"><span id="tooltip" data-toggle="tooltip" title="<#LANG_APP_CALENDAR_HOLIDAYS_HINT#>"><#LANG_APP_CALENDAR_HOLIDAYS#></span></th><th style="width: 8%;" class="text-center"><span id="tooltip" data-toggle="tooltip" title="<#LANG_APP_CALENDAR_WORKDAYS_HINT#>"><#LANG_APP_CALENDAR_WORKDAYS#></span></th><th class="text-center"><#LANG_APP_CALENDAR_OPTIONS#></th>
 </tr>
 [#begin RESULT#]
 <tr>
@@ -169,8 +169,8 @@ $('[data-toggle="tooltip"]').tooltip();
 </table>
 
 <div class="info">
-В категории отмеченной галочкой <b>Праздники</b> хранятся праздники, являющиеся выходными<br>
-В категории отмеченной галочкой <b>Рабочие</b> хранятся выходные, на которые перенесены рабочие дни<br>
+<#LANG_APP_CALENDAR_HOLIDAYS_INFO#><br>
+<#LANG_APP_CALENDAR_WORKDAYS_INFO#><br>
 </div>
 
 <input type="hidden" name="data_source" value="<#DATA_SOURCE#>">
